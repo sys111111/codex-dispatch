@@ -1,0 +1,39 @@
+{
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["done", "partial", "blocked"],
+      "description": "done only when every acceptance criterion was checked and met"
+    },
+    "summary": {"type": "string"},
+    "files_changed": {"type": "array", "items": {"type": "string"}},
+    "commands_run": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "command": {"type": "string"},
+          "exit_code": {"type": "integer"},
+          "note": {"type": "string"}
+        },
+        "required": ["command", "exit_code", "note"],
+        "additionalProperties": false
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "observations that show each acceptance criterion's outcome"
+    },
+    "deviations": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "where the work differs from the task card, and why"
+    },
+    "blockers": {"type": "array", "items": {"type": "string"}},
+    "needs_decision": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["status", "summary", "files_changed", "commands_run", "evidence", "deviations", "blockers", "needs_decision"],
+  "additionalProperties": false
+}
